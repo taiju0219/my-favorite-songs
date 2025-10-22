@@ -1,0 +1,141 @@
+body {
+        /* ★修正点: Noto Sans JPを適用 */
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #f8f8f8; /* 背景をより明るいグレーに変更（高級感を出す） */
+    color: #1a1a1a;             /* 文字色を濃い黒に変更 */
+    margin: 0;
+    padding: 0;
+    padding-bottom: 60px;
+}
+
+header {
+    color: #000;
+    padding: 20px;
+    text-align: center;
+    
+    /* ★修正点: background ショートハンドプロパティで簡潔に記述 */
+    background:
+        /* 1. グラデーションレイヤー */
+        linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)) 
+        /* position / size / repeat / attachment の順で指定（グラデーションは全画面・繰り返しなしなので最小限の指定） */
+        center center / cover no-repeat, 
+        
+        /* 2. 画像レイヤー */
+        url('img/header.jpeg') 
+        /* position / size / repeat / attachment の順で指定 */
+        center top / cover no-repeat fixed;
+    
+    /* ※ box-shadow を追加する場合はここに記述 (例: box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);) */
+}
+
+main {
+    /* ★修正点: bodyにフォントを適用したので削除して簡潔に */
+    /* font-family: 'Arial', sans-serif; */
+    padding: 40px 20px; /* 上下の余白を増やしてゆったり感 */
+    max-width: 900px; /* 最大幅を少し広くして、横長画面に対応 */
+    margin: 0 auto;
+}
+
+h2 {
+    border-bottom: 2px solid #65bbe9;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+#music-list {
+    list-style: none; /* リストの点（・）を非表示にする */
+    padding: 0;
+}
+
+#music-list li {
+    margin-bottom: 15px;
+}
+
+.song-card {
+    background-color: #ffffff; /* 背景を明確に白に */
+    /* border: 1px solid #ddd; ★削除: 影を濃くすることで枠線を不要にする */
+    border-radius: 12px; /* 角を大きく丸くして柔らかい印象に */
+    padding: 20px; /* パディングを増やしてゆったり感 */
+    
+    /* ★修正点: 影に奥行きを出す */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08); 
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; 
+    
+    display: flex;
+    gap: 30px; /* ギャップを広げる */
+}
+
+.song-card:hover {
+    transform: translateY(-5px); /* 浮き上がりを大きく */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); /* 影も濃く */
+}
+
+.song-card h3 {
+    margin-top: 5px; /* タイトルの上余白を微調整 */
+    color: #333; /* タイトル色を少し濃く */
+    font-size: 1.4em; /* タイトルを少し大きく */
+}
+
+.comment {
+    margin: 15px 0; /* 上下のマージンを確保 */
+    padding: 10px;
+    background-color: #f0f0f5; /* コメントの背景色（薄い青みがかったグレー） */
+    border-radius: 4px;
+    /* border-top: 1px dashed #eee; ★削除: 背景色で区別するため不要 */
+    /* padding-top: 5px; ★削除: */
+    font-style: normal; /* イタリック体から標準に戻す */
+    line-height: 1.6; /* 行間を広げて読みやすく */
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #333;
+    color: white;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* 例：写真のスタイル */
+.photo {
+    width: 150px;     /* ★修正点: 240pxから150pxにサイズダウン（情報よりデザインを重視） */
+    height: 150px;    
+    object-fit: cover; 
+    border-radius: 8px; 
+        /* altテキストが表示される時のフォントを設定 */
+    font-family: 'Courier New', Courier, monospace; /* 例として等幅フォントを設定 */
+    font-size: 14px; /* フォントサイズも設定可能 */
+    line-height: 1.2; /* 行間も設定可能 */
+    text-align: center; /* altテキストを中央揃えに */
+    display: flex; /* altテキストをコンテナの中央に配置するための設定 */
+    justify-content: center; /* 水平方向の中央揃え */
+    align-items: center; /* 垂直方向の中央揃え */
+    color: #888; /* altテキストの色も設定可能 */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+}
+
+/* 例：MVリンクのスタイル */
+.mvLink {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px;
+    background-color: #ff0000;
+    color: white;
+    text-decoration: none; /* 下線を消す */
+    border-radius: 4px;
+}
+
+.appleLink {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px;
+    color: white;
+    text-decoration: none; /* 下線を消す */
+    border-radius: 4px;
+        /* グラデーションを設定（例: 明るい紫から濃い紫への変化） */
+    background-image: linear-gradient(to right, #fa2d48, #ff4e7c); 
+    
+    /* 古い背景色を上書き（元の.linkの背景色#ff6347を消す） */
+    background-color: transparent; 
+}
